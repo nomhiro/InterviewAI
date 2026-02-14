@@ -1,0 +1,45 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+.venv/
+venv/
+.python-version
+
+# ===== Node.js =====
+node_modules/
+.pnp.*
+.yarn/*
+
+# ===== Next.js =====
+.next/
+out/
+
+# ===== 環境変数・機密情報 =====
+.env
+.env.*
+service-account-key.json
+
+# ===== データ（ランタイム生成） =====
+data/sessions/
+
+# ===== 動画ファイル（大容量） =====
+video/
+
+# ===== ツール・IDE =====
+.claude/
+.serena/
+.playwright-mcp/
+.mcp.json
+
+# ===== 一時ファイル =====
+tmp_*
+_test_*.py
+*.png
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+nul

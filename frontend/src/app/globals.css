@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+/* Safelist A2UI SDK (shadcn/ui) utilities not found in project source */
+@source inline("bg-popover text-popover-foreground bg-accent text-accent-foreground bg-primary text-primary-foreground bg-secondary text-secondary-foreground bg-card text-card-foreground bg-destructive bg-input border-input border-border text-muted-foreground ring-ring z-50 shadow-md rounded-md rounded-sm min-w-[8rem] focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground hover:bg-primary/90 hover:bg-secondary/80 hover:bg-destructive/90 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 aria-invalid:border-destructive data-[placeholder]:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40 animate-in animate-out fade-in-0 fade-out-0 zoom-in-95 zoom-out-95 slide-in-from-top-2 slide-in-from-bottom-2 slide-in-from-left-2 slide-in-from-right-2 outline-hidden select-none");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Mind Map */
+  --mindmap-active: #2563eb;
+  --mindmap-active-glow: #3b82f680;
+  --mindmap-completed: #16a34a;
+  --mindmap-upcoming: #9ca3af;
+  --mindmap-unexplored: #e5e7eb;
+  --mindmap-edge: #d1d5db;
+  --mindmap-edge-active: #93c5fd;
+  --mindmap-node-text: #1f2937;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --color-primary: #3b82f6;
+  --color-accent: #1e3a5f;
+  --color-accent-foreground: #e5e7eb;
+  --color-popover: #1f2937;
+  --color-popover-foreground: #ededed;
+  --color-card: #111827;
+  --color-card-foreground: #ededed;
+  --color-muted-foreground: #9ca3af;
+  --color-input: #374151;
+  --color-ring: #3b82f6;
+  --color-border: #374151;
+  /* Mind Map (dark) */
+  --mindmap-active: #3b82f6;
+  --mindmap-active-glow: #3b82f640;
+  --mindmap-completed: #22c55e;
+  --mindmap-upcoming: #6b7280;
+  --mindmap-unexplored: #374151;
+  --mindmap-edge: #4b5563;
+  --mindmap-edge-active: #60a5fa;
+  --mindmap-node-text: #f3f4f6;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* A2UI SDK semantic colors (shadcn/ui compatible) */
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #6b7280;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #1e40af;
+  --color-accent-foreground: #ffffff;
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-muted-foreground: #6b7280;
+  --color-destructive: #dc2626;
+  --color-input: #d1d5db;
+  --color-ring: #2563eb;
+  --color-border: #e5e7eb;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== Mind Map Animations ===== */
+@keyframes mindmap-pulse-anim {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0; transform: scale(1.4); }
+}
+
+.mindmap-pulse {
+  animation: mindmap-pulse-anim 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Dark mode prose overrides for react-markdown */
+.dark .prose {
+  --tw-prose-body: #d1d5db;
+  --tw-prose-headings: #f3f4f6;
+  --tw-prose-links: #60a5fa;
+  --tw-prose-bold: #f3f4f6;
+  --tw-prose-counters: #9ca3af;
+  --tw-prose-bullets: #9ca3af;
+  --tw-prose-hr: #374151;
+  --tw-prose-quotes: #d1d5db;
+  --tw-prose-quote-borders: #4b5563;
+  --tw-prose-captions: #9ca3af;
+  --tw-prose-code: #f3f4f6;
+  --tw-prose-pre-code: #d1d5db;
+  --tw-prose-pre-bg: #1f2937;
+  --tw-prose-th-borders: #4b5563;
+  --tw-prose-td-borders: #374151;
+}
